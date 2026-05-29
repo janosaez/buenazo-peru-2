@@ -1,6 +1,339 @@
----
----
+<section class="bpct-wrap">
 
-<section class="ContactoFormulario">
-  <!-- pega aquí tu HTML -->
+  <div class="bpct-grid">
+
+    <div class="bpct-left">
+
+      <div class="bpct-logo-row">
+        <svg class="bpct-cross" viewBox="0 0 44 44" fill="none">
+          <rect x="17" y="4" width="10" height="36" rx="5" fill="#e8437a"/>
+          <rect x="4" y="17" width="36" height="10" rx="5" fill="#e8437a"/>
+        </svg>
+
+        <h2 class="bpct-title">
+          Únete a<br><span>Nosotros</span>
+        </h2>
+      </div>
+
+      <p class="bpct-subtitle">
+        Si tienes alguna pregunta o necesitas alguna información en general,
+        por favor completa este formulario para solicitar la información que necesitas.
+        Será un placer ayudarte.
+      </p>
+
+      <div class="bpct-form" id="bpct-form">
+
+        <div class="bpct-row">
+          <input class="bpct-input" type="text" placeholder="Nombre de empresa" />
+          <input class="bpct-input" type="tel" placeholder="Teléfono*" />
+        </div>
+
+        <input class="bpct-input" type="email" placeholder="Email*" id="bpct-email" />
+
+        <textarea class="bpct-textarea" placeholder="Escribe tu mensaje*" id="bpct-msg"></textarea>
+
+        <div class="bpct-bottom-row">
+
+          <label class="bpct-check-label">
+            <input type="checkbox" class="bpct-checkbox" id="bpct-terms">
+            <span class="bpct-check-text">
+              He leído, comprendido y acepto los términos y condiciones,
+              la política de privacidad y el uso de mis datos personales.
+            </span>
+          </label>
+
+          <button class="bpct-btn" type="button" id="bpct-submit">
+            Enviar
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="bpct-success" id="bpct-success">
+        <div class="bpct-success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+
+        <p>
+          ¡Mensaje enviado con éxito!<br>
+          Te contactaremos pronto.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="bpct-right">
+
+      <img
+        src="https://buenazoperu.com/img/FERIA-ASIATICA-PERUANA-2026-046-scaled-1.jpg"
+        alt="Equipo Buenazo Perú"
+        class="bpct-photo"
+      >
+
+      <div class="bpct-info-bar">
+
+        <div class="bpct-info-item">
+          <div class="bpct-info-label">Dirección</div>
+          <div class="bpct-info-val">Madrid</div>
+        </div>
+
+        <div class="bpct-divider"></div>
+
+        <div class="bpct-info-item bpct-info-center">
+          <div class="bpct-info-label">Teléfono</div>
+          <div class="bpct-info-val">+34 615 552 721</div>
+        </div>
+
+        <div class="bpct-divider"></div>
+
+        <div class="bpct-info-item bpct-info-right">
+          <div class="bpct-info-label">Email</div>
+          <div class="bpct-info-val">info@gesfereventos.com</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
+
+<style>
+.bpct-wrap,
+.bpct-wrap *,
+.bpct-wrap *::before,
+.bpct-wrap *::after{
+  box-sizing:border-box;
+}
+
+.bpct-wrap{
+  width:min(100%,1180px);
+  margin:40px auto 40px;
+  font-family:'Montserrat',sans-serif;
+  overflow:hidden;
+}
+
+.bpct-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:600px;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bpct-left{
+  background:#1a5c38;
+  padding:52px;
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+}
+
+.bpct-logo-row{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.bpct-cross{
+  width:44px;
+  height:44px;
+}
+
+.bpct-title{
+  font-size:clamp(22px,2.8vw,36px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:1.1;
+  color:#fff;
+}
+
+.bpct-title span{
+  color:#e8437a;
+}
+
+.bpct-subtitle{
+  font-size:13px;
+  line-height:1.8;
+  color:rgba(255,255,255,.72);
+}
+
+.bpct-form{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.bpct-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.bpct-input,
+.bpct-textarea{
+  width:100%;
+  border:none;
+  outline:none;
+  font-family:'Montserrat',sans-serif;
+}
+
+.bpct-input{
+  border-radius:50px;
+  padding:14px 22px;
+}
+
+.bpct-textarea{
+  border-radius:16px;
+  padding:16px 22px;
+  min-height:130px;
+  resize:vertical;
+}
+
+.bpct-bottom-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.bpct-check-label{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  flex:1;
+}
+
+.bpct-check-text{
+  font-size:11px;
+  color:rgba(255,255,255,.7);
+  line-height:1.6;
+}
+
+.bpct-btn{
+  border:none;
+  border-radius:50px;
+  padding:14px 38px;
+  background:#e8437a;
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.bpct-success{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  text-align:center;
+}
+
+.bpct-success-icon{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:#e8437a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.bpct-success p{
+  color:#fff;
+}
+
+.bpct-right{
+  position:relative;
+  overflow:hidden;
+}
+
+.bpct-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.bpct-info-bar{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  background:#e8437a;
+  display:grid;
+  grid-template-columns:1fr 1px 1fr 1px 1fr;
+  padding:18px 24px;
+  align-items:center;
+}
+
+.bpct-divider{
+  width:1px;
+  height:38px;
+  background:rgba(255,255,255,.3);
+}
+
+.bpct-info-label{
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.bpct-info-val{
+  color:#fff;
+  font-size:13px;
+}
+
+@media(max-width:720px){
+
+  .bpct-grid{
+    grid-template-columns:1fr;
+  }
+
+  .bpct-left{
+    padding:32px 22px;
+  }
+
+  .bpct-row{
+    grid-template-columns:1fr;
+  }
+
+  .bpct-info-bar{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .bpct-divider{
+    display:none;
+  }
+}
+</style>
+
+<script is:inline>
+function bpctSubmit(){
+
+  var email=document.getElementById('bpct-email');
+  var msg=document.getElementById('bpct-msg');
+  var terms=document.getElementById('bpct-terms');
+
+  if(
+    !email.value ||
+    email.value.indexOf('@')===-1 ||
+    !msg.value.trim() ||
+    !terms.checked
+  ){
+    return;
+  }
+
+  document.getElementById('bpct-form').style.display='none';
+  document.getElementById('bpct-success').style.display='flex';
+}
+
+document.getElementById('bpct-submit')
+?.addEventListener('click',bpctSubmit);
+</script>

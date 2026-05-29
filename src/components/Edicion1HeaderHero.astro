@@ -2,5 +2,508 @@
 ---
 
 <section class="Edicion1HeaderHero">
-  <!-- pega aquí tu HTML -->
+  <!-- pega aquí tu HTML --><style>
+  /* FIX PARA ELEMENTOR - EVITA DESBORDAMIENTO */
+  body {
+    overflow-x: hidden;
+  }
+
+  #bp-hero-patrocinador {
+    --bp-rojo: #ff1e2d;
+    --bp-transition: 0.3s ease;
+
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    isolation: isolate;
+    background: #111;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    overflow: hidden;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+
+  #bp-hero-patrocinador *,
+  #bp-hero-patrocinador *::before,
+  #bp-hero-patrocinador *::after { box-sizing: border-box; }
+
+  /* ── TOPBAR / HEADER ── */
+  #bp-hero-patrocinador .bp-topbar {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 1140px);
+    margin: 20px auto 0;
+    padding: 0 24px;
+    align-self: stretch;
+    box-sizing: border-box;
+  }
+
+  #bp-hero-patrocinador .bp-topbar-inner {
+    min-height: 88px;
+    background: linear-gradient(180deg, rgba(255,30,45,0.96), rgba(235,15,31,0.95));
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 26px;
+    padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.24);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-sizing: border-box;
+  }
+
+  #bp-hero-patrocinador .bp-brand {
+    display: inline-flex; align-items: center; gap: 14px;
+    text-decoration: none; color: inherit;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+  #bp-hero-patrocinador .bp-brand:hover { transform: translateY(-2px); }
+  #bp-hero-patrocinador .bp-brand img {
+    width: 230px; max-width: 50vw; display: block;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.12));
+  }
+
+  #bp-hero-patrocinador .bp-nav-actions {
+    display: flex; align-items: center; gap: 14px;
+    flex-wrap: wrap; justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  #bp-hero-patrocinador .bp-social-links { display: flex; align-items: center; gap: 10px; }
+
+  #bp-hero-patrocinador .bp-social-btn {
+    width: 50px; height: 50px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.14);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    color: #fff; text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+  }
+  #bp-hero-patrocinador .bp-social-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: rgba(255,255,255,0.16);
+    border-color: rgba(255,255,255,0.75);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.18), 0 0 0 6px rgba(255,255,255,0.08);
+  }
+  #bp-hero-patrocinador .bp-social-btn:active { transform: translateY(0) scale(0.97); }
+  #bp-hero-patrocinador .bp-social-btn svg { width: 20px; height: 20px; }
+
+  #bp-hero-patrocinador .bp-btn-contact {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 54px; padding: 0 24px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    color: #fff; font-size: 0.97rem; font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.01em; cursor: pointer;
+    text-decoration: none; overflow: hidden;
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.14);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+  }
+  #bp-hero-patrocinador .bp-btn-contact::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.12) 45%, transparent 100%);
+    transform: translateX(-120%);
+    transition: transform 0.65s ease;
+  }
+  #bp-hero-patrocinador .bp-btn-contact:hover::before { transform: translateX(120%); }
+  #bp-hero-patrocinador .bp-btn-contact:hover {
+    transform: translateY(-2px) scale(1.01);
+    border-color: rgba(255,255,255,0.7);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.18);
+  }
+  #bp-hero-patrocinador .bp-btn-contact svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+  @media (max-width: 900px) {
+    #bp-hero-patrocinador .bp-topbar-inner {
+      min-height: auto; padding: 16px 18px;
+      flex-direction: column; justify-content: center;
+    }
+    #bp-hero-patrocinador .bp-brand img { width: 200px; }
+  }
+
+  @media (max-width: 560px) {
+    #bp-hero-patrocinador .bp-topbar { padding: 0 15 0 15px; }
+    #bp-hero-patrocinador .bp-topbar-inner {
+      min-height: 70px;
+      padding: 12px 16px;
+      margin: 12px auto 0;
+      flex-direction: row;
+      justify-content: space-between;
+    }
+    #bp-hero-patrocinador .bp-brand {
+      margin: 0;
+      flex: 0;
+    }
+    #bp-hero-patrocinador .bp-brand img {
+      width: 130px;
+    }
+    #bp-hero-patrocinador .bp-nav-actions {
+      width: auto;
+      flex-shrink: 0;
+    }
+    #bp-hero-patrocinador .bp-social-links { width: 100%; justify-content: center; }
+  }
+
+  /* ── HAMBURGUESA ── */
+  #bp-hero-patrocinador .bp-hamburger {
+    width: 50px; height: 50px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.14);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+  #bp-hero-patrocinador .bp-hamburger:hover {
+    transform: scale(1.08);
+    background: rgba(255,255,255,0.16);
+    border-color: rgba(255,255,255,0.75);
+  }
+  #bp-hero-patrocinador .bp-hamburger svg { width: 20px; height: 20px; }
+
+  /* ── MENÚ LATERAL ── */
+  .bpnav-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.0);
+    z-index: 99998;
+    pointer-events: none;
+    transition: background 0.4s ease;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .bpnav-overlay.bpnav-open {
+    background: rgba(0,0,0,0.55);
+    pointer-events: all;
+  }
+
+  .bpnav-drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(420px, 100vw);
+    background: #0a0a0a;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    padding: 36px 40px 48px;
+    transform: translateX(100%);
+    transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1);
+    font-family: 'Montserrat', sans-serif;
+    overflow-y: auto;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  .bpnav-overlay.bpnav-open .bpnav-drawer {
+    transform: translateX(0);
+  }
+
+  /* Botón cerrar */
+  .bpnav-close {
+    align-self: flex-end;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    transition: background 0.2s, transform 0.2s;
+    flex-shrink: 0;
+    margin: 0 0 48px 0;
+    padding: 0;
+  }
+  .bpnav-close:hover { background: rgba(255,255,255,0.15); transform: scale(1.1) rotate(90deg); }
+  .bpnav-close svg { width: 18px; height: 18px; }
+
+  /* Links del menú */
+  .bpnav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+  }
+  .bpnav-link {
+    font-size: clamp(2rem, 2vw, 2.8rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1.1;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: block;
+    transition: color 0.22s ease, transform 0.22s ease, padding-left 0.22s ease;
+    position: relative;
+    margin: 0;
+  }
+  .bpnav-link:last-child { border-bottom: none; }
+  .bpnav-link:hover {
+    color: #ff1e2d;
+    padding-left: 12px;
+  }
+  .bpnav-link::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 3px; height: 60%;
+    background: #ff1e2d;
+    border-radius: 2px;
+    transition: transform 0.22s ease;
+  }
+  .bpnav-link:hover::before { transform: translateY(-50%) scaleY(1); }
+
+  /* Redes sociales en el menú */
+  .bpnav-socials {
+    display: flex;
+    gap: 12px;
+    margin: 40px 0 0 0;
+    flex-wrap: wrap;
+    padding: 0;
+  }
+  .bpnav-soc {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    margin: 0;
+    padding: 0;
+  }
+  .bpnav-soc:hover {
+    border-color: #ff1e2d;
+    background: rgba(255,30,45,0.12);
+    transform: translateY(-3px);
+  }
+  .bpnav-soc svg { width: 18px; height: 18px; }
+
+  /* Animación entrada de links */
+  .bpnav-overlay.bpnav-open .bpnav-link {
+    animation: bpnav-slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bpnav-overlay.bpnav-open .bpnav-link:nth-child(1) { animation-delay: 0.08s; }
+  .bpnav-overlay.bpnav-open .bpnav-link:nth-child(2) { animation-delay: 0.14s; }
+  .bpnav-overlay.bpnav-open .bpnav-link:nth-child(3) { animation-delay: 0.20s; }
+  .bpnav-overlay.bpnav-open .bpnav-link:nth-child(4) { animation-delay: 0.26s; }
+
+  @keyframes bpnav-slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  @media (max-width: 560px) {
+    .bpnav-drawer { padding: 28px 24px 40px; }
+    .bpnav-link { font-size: clamp(1.7rem, 9vw, 2.2rem); }
+  }
+
+  /* ── VIDEO PARALLAX ── */
+  #bp-hero-patrocinador .bpp-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -3;
+    opacity: 0;
+    transition: opacity 1s ease, transform 0.12s ease-out;
+    will-change: transform;
+  }
+
+  /* overlay más oscuro para que el texto resalte */
+  #bp-hero-patrocinador .bpp-overlay {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg,
+        rgba(0,0,0,0.55) 0%,
+        rgba(0,0,0,0.35) 40%,
+        rgba(0,0,0,0.55) 100%
+      );
+    z-index: -2;
+  }
+
+  /* grain sutil */
+  #bp-hero-patrocinador .bpp-grain {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.04) 0.8px, transparent 0.8px);
+    background-size: 10px 10px;
+    opacity: 0.14; z-index: -1; pointer-events: none;
+  }
+</style>
+
+<section id="bp-hero-patrocinador">
+
+  <video class="bpp-video" autoplay muted loop playsinline preload="auto">
+    <source src="https://hinac.org/wp-content/uploads/2026/04/Buenazoedicion1.mp4" type="video/mp4">
+  </video>
+  <div class="bpp-overlay"></div>
+  <div class="bpp-grain"></div>
+
+  <!-- ── HEADER ── -->
+  <header class="bp-topbar">
+    <div class="bp-topbar-inner">
+      <a class="bp-brand" href="/" aria-label="Buenazo Perú">
+        <img src="https://hinac.org/wp-content/uploads/2026/04/BP_LOGO.webp" alt="Buenazo Perú">
+      </a>
+      <div class="bp-nav-actions">
+        <button class="bp-hamburger" id="bp-menu-open" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ MENÚ LATERAL ══ -->
+  <div class="bpnav-overlay" id="bpnav-overlay">
+    <nav class="bpnav-drawer" role="dialog" aria-modal="true" aria-label="Menú principal">
+
+      <button class="bpnav-close" id="bpnav-close" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="bpnav-links">
+          <a class="bpnav-link" href="/">Inicio</a>
+        <a class="bpnav-link" href="/restaurantes-invitados">Restaurantes invitados</a>
+        <a class="bpnav-link" href="/edicion-1">Buenazo Perú Edición 1</a>
+        <a class="bpnav-link" href="/patrocinador">Quiero ser patrocinador</a>
+        <a class="bpnav-link" href="/contacto">Contacto</a>
+      </div>
+
+      <div class="bpnav-socials">
+        <a class="bpnav-soc" href="https://www.facebook.com/profile.php?id=61577219414150#" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.3l.4-3h-2.7V9.1c0-.9.3-1.6 1.6-1.6H16V4.8c-.2 0-.9-.1-1.8-.1-1.8 0-3.1 1.1-3.1 3.3V11H9v3h2.3v7h2.2Z"/></svg>
+        </a>
+        <a class="bpnav-soc" href="https://www.instagram.com/buenazolasrozas/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+        </a>
+        <a class="bpnav-soc" href="https://www.tiktok.com/@buenazoperu_/video/7562908690462805270" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.7 3c.3 1.7 1.3 3.1 2.8 4 .9.5 1.8.8 2.8.9v3.1c-1.3 0-2.5-.3-3.6-.8v5.5c0 3.4-2.7 6-6.1 6-3.2 0-5.8-2.4-6.1-5.5v-.5c0-3.4 2.7-6.1 6.1-6.1.3 0 .7 0 1 .1v3.2c-.3-.1-.6-.2-1-.2-1.6 0-2.9 1.3-2.9 2.9s1.3 2.9 2.9 2.9c1.7 0 2.8-1.3 2.8-3.2V3h3.3Z"/></svg>
+        </a>
+      </div>
+
+    </nav>
+  </div>
+
+</section>
+
+<script>
+(function () {
+  var section = document.getElementById('bp-hero-patrocinador');
+  if (!section) return;
+
+  // ── VIDEO FADE IN ──
+  var vid = section.querySelector('.bpp-video');
+  if (vid) {
+    vid.addEventListener('canplay', function () { vid.style.opacity = '1'; });
+    if (vid.readyState >= 3) vid.style.opacity = '1';
+  }
+
+  // ── PARALLAX con mouse ──
+  var rafId = null;
+  var targetX = 0, targetY = 0;
+  var currentX = 0, currentY = 0;
+  var strength = 14; // px máximo de desplazamiento
+
+  document.addEventListener('mousemove', function (e) {
+    var cx = window.innerWidth / 2;
+    var cy = window.innerHeight / 2;
+    targetX = ((e.clientX - cx) / cx) * strength;
+    targetY = ((e.clientY - cy) / cy) * strength;
+    if (!rafId) rafId = requestAnimationFrame(animateParallax);
+  });
+
+  function animateParallax() {
+    rafId = null;
+    // Suavizado lerp
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    if (vid) {
+      vid.style.transform = 'translate(' + currentX + 'px, ' + currentY + 'px)';
+    }
+    // Continúa mientras haya diferencia
+    if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+      rafId = requestAnimationFrame(animateParallax);
+    }
+  }
+
+  // En móvil usa giroscopio si está disponible
+  if (window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', function (e) {
+      var x = (e.gamma || 0);  // -90 a 90
+      var y = (e.beta  || 0);  // -180 a 180
+      targetX = (x / 90) * strength;
+      targetY = (y / 90) * strength * 0.5;
+      if (!rafId) rafId = requestAnimationFrame(animateParallax);
+    });
+  }
+
+  // ── MENÚ HAMBURGUESA ──
+  var bpnavOverlay = document.getElementById('bpnav-overlay');
+
+  function openNav() {
+    if (!bpnavOverlay) return;
+    document.body.appendChild(bpnavOverlay);
+    bpnavOverlay.classList.add('bpnav-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNav() {
+    if (!bpnavOverlay) return;
+    bpnavOverlay.classList.remove('bpnav-open');
+    document.body.style.overflow = '';
+  }
+
+  var btnMenuOpen = document.getElementById('bp-menu-open');
+  if (btnMenuOpen) btnMenuOpen.addEventListener('click', openNav);
+
+  var btnNavClose = document.getElementById('bpnav-close');
+  if (btnNavClose) btnNavClose.addEventListener('click', closeNav);
+
+  if (bpnavOverlay) {
+    bpnavOverlay.addEventListener('click', function(e) {
+      if (e.target === bpnavOverlay) closeNav();
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeNav();
+    }
+  });
+
+})();
+</script>
 </section>

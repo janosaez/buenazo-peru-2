@@ -1,0 +1,62 @@
+---
+---
+
+<style is:global>
+  .bpsp-section {
+    width: 100%;
+    padding: 70px 24px 80px;
+    background: #fff;
+    text-align: center;
+  }
+
+  .bpsp-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(29px, 4.8vw, 58px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: #111;
+    margin: 0 0 56px;
+  }
+
+  .bpsp-title span {
+    color: #e8437a;
+  }
+
+  .bpsp-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+  }
+
+  .bpsp-logo {
+    height: 130px;
+    max-width: 340px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.65;
+    transition: filter .3s, opacity .3s;
+  }
+
+  .bpsp-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+  }
+
+  @media (max-width: 600px) {
+    .bpsp-logos { gap: 40px; }
+    .bpsp-logo  { height: 90px; max-width: 210px; }
+  }
+</style>
+
+<section class="bpsp-section">
+  <h2 class="bpsp-title">Patrocinadores<br><span>del evento</span></h2>
+  <div class="bpsp-logos">
+    <img src="https://buenazoperu.com/img/Fontana-logo.jpg" alt="Fontana" class="bpsp-logo">
+    <img src="https://buenazoperu.com/img/LogosSarcay_Mesadetrabajo1.png" alt="Sarcay" class="bpsp-logo">
+  </div>
+</section>

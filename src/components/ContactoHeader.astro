@@ -1,6 +1,70 @@
----
----
+<section class="bpch-header">
+  <header class="bpch-topbar">
+    <div class="bpch-topbar-inner">
+      <a class="bpch-brand" href="/" aria-label="Buenazo Perú">
+        <img src="https://buenazoperu.com/img/BP_LOGO.webp" alt="Buenazo Perú">
+      </a>
 
-<section class="ContactoHeader">
-  <!-- pega aquí tu HTML -->
+      <button class="bpch-hamburger" id="bpch-menu-open" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="bpch-nav-overlay" id="bpch-nav-overlay">
+    <nav class="bpch-nav-drawer" role="dialog" aria-modal="true" aria-label="Menú principal">
+      <button class="bpch-nav-close" id="bpch-nav-close" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <div class="bpch-nav-links">
+        <a class="bpch-nav-link" href="/">Inicio</a>
+        <a class="bpch-nav-link" href="/restaurantes-invitados">Restaurantes invitados</a>
+        <a class="bpch-nav-link" href="/edicion-1">Buenazo Perú Edición 1</a>
+        <a class="bpch-nav-link" href="/patrocinador">Quiero ser patrocinador</a>
+        <a class="bpch-nav-link" href="/contacto">Contacto</a>
+      </div>
+    </nav>
+  </div>
 </section>
+
+<script is:inline>
+(function () {
+  var overlay = document.getElementById('bpch-nav-overlay');
+  var openBtn = document.getElementById('bpch-menu-open');
+  var closeBtn = document.getElementById('bpch-nav-close');
+
+  function openNav() {
+    if (!overlay) return;
+    document.body.appendChild(overlay);
+    overlay.classList.add('bpch-nav-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeNav() {
+    if (!overlay) return;
+    overlay.classList.remove('bpch-nav-open');
+    document.body.style.overflow = '';
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openNav);
+  if (closeBtn) closeBtn.addEventListener('click', closeNav);
+
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) closeNav();
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeNav();
+  });
+})();
+</script>

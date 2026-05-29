@@ -2,5 +2,543 @@
 ---
 
 <section class="Edicion1ZonaBebidas">
-  <!-- pega aquí tu HTML -->
+  <!-- pega aquí tu HTML --><style>
+  .bpbeb-light { all: revert; }
+
+  .bpbeb-light,
+  .bpbeb-light *,
+  .bpbeb-light *::before,
+  .bpbeb-light *::after {
+    box-sizing: border-box;
+  }
+
+  .bpbeb-light {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #111;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* ── FONDO IMAGEN CON DEGRADADO CLARO ── */
+  .bpbeb-light-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://banamailing.com/buenazoperu/wp-content/uploads/2026/04/ACS_2220.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.05;
+    z-index: 0;
+  }
+
+  .bpbeb-light-gradient {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to right, rgba(255,255,255,0.6) 30%, rgba(255,255,255,0.3) 60%, transparent 100%),
+      linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, transparent 20%, transparent 80%, rgba(255,255,255,0.3) 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* grain sutil */
+  .bpbeb-light::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* glows suaves */
+  .bpbeb-light-glow {
+    position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
+  }
+  .bpbeb-light-glow-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(229,20,30,0.06) 0%, transparent 70%);
+    top: -100px; left: -80px;
+  }
+  .bpbeb-light-glow-2 {
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(229,20,30,0.04) 0%, transparent 70%);
+    bottom: -60px; right: -60px;
+  }
+
+  /* ── INNER ── */
+  .bpbeb-light-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 80px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── IZQUIERDA ── */
+  .bpbeb-light-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .bpbeb-light-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(229,20,30,0.08);
+    border: 1px solid rgba(229,20,30,0.25);
+    color: #c0101a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    width: fit-content;
+  }
+
+  .bpbeb-light-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #e5141e;
+    animation: bpbeb-light-pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bpbeb-light-pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50%      { opacity:.3; transform:scale(1.6); }
+  }
+
+  .bpbeb-light-icon-wrap {
+    width: 72px; height: 72px;
+    border-radius: 20px;
+    background: rgba(229,20,30,0.07);
+    border: 1px solid rgba(229,20,30,0.18);
+    display: flex; align-items: center; justify-content: center;
+    transition: background .35s, border-color .35s, transform .35s;
+    cursor: default;
+  }
+  .bpbeb-light-icon-wrap:hover {
+    background: rgba(229,20,30,0.14);
+    border-color: rgba(229,20,30,0.4);
+    transform: rotate(-6deg) scale(1.08);
+  }
+  .bpbeb-light-icon-wrap svg { width: 36px; height: 36px; }
+
+  .bpbeb-light-title {
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 900;
+    letter-spacing: -.03em;
+    line-height: 1.02;
+    color: #111;
+  }
+  .bpbeb-light-title em { font-style: normal; color: #e5141e; }
+
+  .bpbeb-light-desc {
+    font-size: clamp(14px, 1.3vw, 16px);
+    color: rgba(0,0,0,.5);
+    line-height: 1.85;
+    max-width: 420px;
+  }
+
+  .bpbeb-light-divider { width: 48px; height: 3px; background: #e5141e; border-radius: 2px; }
+
+  /* PILLS */
+  .bpbeb-light-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .bpbeb-light-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,.04);
+    border: 1px solid rgba(0,0,0,.1);
+    color: rgba(0,0,0,.65);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 100px;
+    cursor: default;
+    transition: background .25s, border-color .25s, color .25s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .bpbeb-light-pill::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(229,20,30,0.1) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform .5s ease;
+  }
+  .bpbeb-light-pill:hover::before { transform: translateX(100%); }
+  .bpbeb-light-pill:hover {
+    background: rgba(229,20,30,.07);
+    border-color: rgba(229,20,30,.3);
+    color: #c0101a;
+    transform: translateY(-2px);
+  }
+
+  /* STATS */
+  .bpbeb-light-stats {
+    display: flex; gap: 0;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0,0,0,.08);
+  }
+  .bpbeb-light-stat { padding: 0 28px; position: relative; text-align: center; }
+  .bpbeb-light-stat:first-child { padding-left: 0; }
+  .bpbeb-light-stat + .bpbeb-light-stat::before {
+    content: ''; position: absolute;
+    left: 0; top: 10%; height: 80%; width: 1px;
+    background: rgba(0,0,0,.1);
+  }
+  .bpbeb-light-stat-num {
+    display: block;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 900;
+    color: #e5141e;
+    letter-spacing: -.03em;
+    line-height: 1;
+  }
+  .bpbeb-light-stat-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,.35);
+    margin-top: 4px;
+  }
+
+  /* ── CARRUSEL ── */
+  .bpbeb-light-right { display: flex; flex-direction: column; gap: 10px; }
+
+  .bpbeb-light-main-wrap {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 560px;
+    background: #e8e0d5;
+    cursor: pointer;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .bpbeb-light-slide {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity .6s ease, transform .6s ease;
+    transform: scale(1.05);
+  }
+  .bpbeb-light-slide.active { opacity: 1; transform: scale(1); }
+
+  .bpbeb-light-slide img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bpbeb-light-main-tint {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.55) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .bpbeb-light-main-chip {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    z-index: 2;
+  }
+  .bpbeb-light-chip-label {
+    background: rgba(229,20,30,.92);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+
+  .bpbeb-light-arrow {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    z-index: 3;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.75);
+    border: 1px solid rgba(0,0,0,.12);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background .25s, transform .2s;
+    backdrop-filter: blur(6px);
+  }
+  .bpbeb-light-arrow:hover {
+    background: #e5141e;
+    border-color: #e5141e;
+    transform: translateY(-50%) scale(1.1);
+  }
+  .bpbeb-light-arrow:hover svg { stroke: #fff; }
+  .bpbeb-light-arrow svg { width: 16px; height: 16px; fill: none; stroke: #333; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .bpbeb-light-arrow-prev { left: 12px; }
+  .bpbeb-light-arrow-next { right: 12px; }
+
+  .bpbeb-light-counter {
+    position: absolute;
+    top: 14px; right: 14px;
+    z-index: 3;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(6px);
+    color: #333;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(0,0,0,.08);
+  }
+
+  /* THUMBNAILS */
+  .bpbeb-light-thumbs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .bpbeb-light-thumb {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 64px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color .25s, transform .2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .bpbeb-light-thumb img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(.6) saturate(.7);
+    transition: filter .3s, transform .35s;
+  }
+  .bpbeb-light-thumb:hover img { filter: brightness(.85) saturate(1.1); transform: scale(1.08); }
+  .bpbeb-light-thumb.active { border-color: #e5141e; transform: translateY(-3px); }
+  .bpbeb-light-thumb.active img { filter: brightness(1) saturate(1.2); }
+
+  /* DOTS */
+  .bpbeb-light-dots { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
+  .bpbeb-light-dot {
+    height: 6px; width: 6px;
+    border-radius: 3px;
+    background: rgba(0,0,0,.15);
+    cursor: pointer;
+    transition: background .25s, width .3s;
+  }
+  .bpbeb-light-dot.active { background: #e5141e; width: 22px; }
+
+  /* REVEAL */
+  .bpbeb-light-reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+  .bpbeb-light-reveal.on { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1024px) {
+    .bpbeb-light-inner { padding: 60px 28px; gap: 40px; }
+  }
+  @media (max-width: 767px) {
+    .bpbeb-light-inner { grid-template-columns: 1fr; padding: 44px 20px; gap: 36px; }
+    .bpbeb-light-main-wrap { height: 260px; }
+    .bpbeb-light-thumb { height: 46px; }
+    .bpbeb-light-stats { flex-wrap: wrap; gap: 16px; }
+    .bpbeb-light-stat { padding: 0 16px; }
+  }
+</style>
+
+<div class="bpbeb-light">
+  <div class="bpbeb-light-bg"></div>
+  <div class="bpbeb-light-gradient"></div>
+  <div class="bpbeb-light-glow bpbeb-light-glow-1"></div>
+  <div class="bpbeb-light-glow bpbeb-light-glow-2"></div>
+
+  <div class="bpbeb-light-inner">
+
+    <!-- IZQUIERDA -->
+    <div class="bpbeb-light-left">
+
+      <div class="bpbeb-light-badge bpbeb-light-reveal">
+        <span class="bpbeb-light-badge-dot"></span>
+        Zona exclusiva · Buenazo Perú
+      </div>
+
+      <div class="bpbeb-light-icon-wrap bpbeb-light-reveal">
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M10 6h16l-2 12H12L10 6Z" stroke="#e5141e" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 18c0 5 2 8 6 8s6-3 6-8" stroke="#e5141e" stroke-width="2"/>
+          <path d="M14 26v3M22 26v3" stroke="#e5141e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M11 29h14" stroke="#e5141e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M26 10c2 0 4 1.5 4 4s-2 4-4 4" stroke="#6bbdd8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h2 class="bpbeb-light-title bpbeb-light-reveal">
+        Zona de<br><em>Bebidas</em> y<br>Coctelería
+      </h2>
+
+      <div class="bpbeb-light-divider bpbeb-light-reveal"></div>
+
+      <p class="bpbeb-light-desc bpbeb-light-reveal">
+        Cócteles con pisco, vinos, cervezas artesanales y otras bebidas típicas peruanas. Una experiencia sensorial completa para acompañar los mejores platos de la feria.
+      </p>
+
+      <div class="bpbeb-light-pills bpbeb-light-reveal">
+        <span class="bpbeb-light-pill">🍹 Pisco Sour</span>
+        <span class="bpbeb-light-pill">🍺 Cerveza artesanal</span>
+        <span class="bpbeb-light-pill">🍷 Vinos peruanos</span>
+        <span class="bpbeb-light-pill">🥃 Chicha morada</span>
+        <span class="bpbeb-light-pill">🍸 Cócteles tropicales</span>
+      </div>
+
+      <div class="bpbeb-light-stats bpbeb-light-reveal">
+        <div class="bpbeb-light-stat">
+          <span class="bpbeb-light-stat-num">8+</span>
+          <span class="bpbeb-light-stat-label">Cocteleros</span>
+        </div>
+        <div class="bpbeb-light-stat">
+          <span class="bpbeb-light-stat-num">30+</span>
+          <span class="bpbeb-light-stat-label">Bebidas</span>
+        </div>
+        <div class="bpbeb-light-stat">
+          <span class="bpbeb-light-stat-num">100%</span>
+          <span class="bpbeb-light-stat-label">Peruanas</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- DERECHA: CARRUSEL -->
+    <div class="bpbeb-light-right bpbeb-light-reveal">
+
+      <div class="bpbeb-light-main-wrap">
+
+        <div class="bpbeb-light-slide active" data-label="Buenazo Perú · 1ra Edición">
+          <img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2224.jpg" alt="">
+        </div>
+        <div class="bpbeb-light-slide" data-label="Coctelería en vivo">
+          <img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2284.jpg" alt="">
+        </div>
+        <div class="bpbeb-light-slide" data-label="Ambiente de la feria">
+          <img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2277.jpg" alt="">
+        </div>
+        <div class="bpbeb-light-slide" data-label="Pisco Sour">
+          <img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2266.jpg" alt="">
+        </div>
+        <div class="bpbeb-light-slide" data-label="Cócteles">
+          <img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2238.jpg" alt="">
+        </div>
+        <div class="bpbeb-light-slide" data-label="Bebidas típicas">
+          <img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2236.jpg" alt="">
+        </div>
+
+        <div class="bpbeb-light-main-tint"></div>
+        <div class="bpbeb-light-main-chip">
+          <span class="bpbeb-light-chip-label" id="bpbebLightChip">Buenazo Perú · 1ra Edición</span>
+        </div>
+
+        <button class="bpbeb-light-arrow bpbeb-light-arrow-prev" id="bpbebLightPrev" aria-label="Anterior">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="bpbeb-light-arrow bpbeb-light-arrow-next" id="bpbebLightNext" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="bpbeb-light-counter" id="bpbebLightCounter">1 / 6</div>
+      </div>
+
+      <!-- THUMBNAILS -->
+      <div class="bpbeb-light-thumbs">
+        <div class="bpbeb-light-thumb active" data-idx="0"><img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2224.jpg" alt=""></div>
+        <div class="bpbeb-light-thumb" data-idx="1"><img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2284.jpg" alt=""></div>
+        <div class="bpbeb-light-thumb" data-idx="2"><img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2277.jpg" alt=""></div>
+        <div class="bpbeb-light-thumb" data-idx="3"><img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2266.jpg" alt=""></div>
+        <div class="bpbeb-light-thumb" data-idx="4"><img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2238.jpg" alt=""></div>
+        <div class="bpbeb-light-thumb" data-idx="5"><img src="https://hinac.org/wp-content/uploads/2026/05/ACS_2236.jpg" alt=""></div>
+      </div>
+
+      <!-- DOTS -->
+      <div class="bpbeb-light-dots">
+        <div class="bpbeb-light-dot active" data-idx="0"></div>
+        <div class="bpbeb-light-dot" data-idx="1"></div>
+        <div class="bpbeb-light-dot" data-idx="2"></div>
+        <div class="bpbeb-light-dot" data-idx="3"></div>
+        <div class="bpbeb-light-dot" data-idx="4"></div>
+        <div class="bpbeb-light-dot" data-idx="5"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var slides  = document.querySelectorAll('.bpbeb-light-slide');
+  var thumbs  = document.querySelectorAll('.bpbeb-light-thumb');
+  var dots    = document.querySelectorAll('.bpbeb-light-dot');
+  var chip    = document.getElementById('bpbebLightChip');
+  var counter = document.getElementById('bpbebLightCounter');
+  var current = 0;
+  var total   = slides.length;
+  var timer;
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    thumbs[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (idx + total) % total;
+    slides[current].classList.add('active');
+    thumbs[current].classList.add('active');
+    dots[current].classList.add('active');
+    chip.textContent = slides[current].getAttribute('data-label');
+    counter.textContent = (current + 1) + ' / ' + total;
+    resetTimer();
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(function(){ goTo(current + 1); }, 4500);
+  }
+
+  document.getElementById('bpbebLightPrev').addEventListener('click', function(){ goTo(current - 1); });
+  document.getElementById('bpbebLightNext').addEventListener('click', function(){ goTo(current + 1); });
+
+  thumbs.forEach(function(t){
+    t.addEventListener('click', function(){ goTo(parseInt(t.getAttribute('data-idx'))); });
+  });
+
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ goTo(parseInt(d.getAttribute('data-idx'))); });
+  });
+
+  resetTimer();
+
+  var revEls = document.querySelectorAll('.bpbeb-light-reveal');
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e, i){
+      if(e.isIntersecting){
+        setTimeout(function(){ e.target.classList.add('on'); }, i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revEls.forEach(function(el){ obs.observe(el); });
+})();
+</script>
 </section>

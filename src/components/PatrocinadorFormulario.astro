@@ -1,6 +1,500 @@
----
----
+<!-- ============================================================
+     SECCIÓN: CONTÁCTANOS — Buenazo Perú
+     Todos los estilos están prefijados con .bpct- para evitar
+     conflictos con el CSS global del sitio.
+     ============================================================ -->
 
-<section class="PatrocinadorFormulario">
-  <!-- pega aquí tu HTML -->
+<section class="bpct-wrap">
+
+  <div class="bpct-grid">
+
+    <!-- ── COLUMNA IZQUIERDA: FORMULARIO ── -->
+    <div class="bpct-left">
+
+      <div class="bpct-logo-row">
+        <svg class="bpct-cross" viewBox="0 0 44 44" fill="none">
+          <rect x="17" y="4" width="10" height="36" rx="5" fill="#e8437a"/>
+          <rect x="4" y="17" width="36" height="10" rx="5" fill="#e8437a"/>
+        </svg>
+        <h2 class="bpct-title">Únete a<br><span>Nosotros</span></h2>
+      </div>
+
+      <p class="bpct-subtitle">
+        Si tienes alguna pregunta o necesitas alguna información en general, por favor
+        completa este formulario para solicitar la información que necesitas. Será un
+        placer ayudarte.
+      </p>
+
+      <!-- FORMULARIO -->
+      <div class="bpct-form" id="bpct-form">
+
+        <div class="bpct-row">
+          <input class="bpct-input" type="text"  name="empresa"  placeholder="Nombre de empresa" id="bpct-empresa">
+          <input class="bpct-input" type="tel"   name="telefono" placeholder="Teléfono*"          id="bpct-tel">
+        </div>
+
+        <input class="bpct-input" type="email" name="email" placeholder="Email*" id="bpct-email">
+
+        <textarea class="bpct-textarea" name="mensaje" placeholder="Escribe tu mensaje*" id="bpct-msg"></textarea>
+
+        <div class="bpct-bottom-row">
+          <label class="bpct-check-label">
+            <input type="checkbox" class="bpct-checkbox" id="bpct-terms" name="terms">
+            <span class="bpct-check-text">
+              He leído, comprendido y acepto los términos y condiciones,
+              la política de privacidad y el uso de mis datos personales.
+            </span>
+          </label>
+          <button class="bpct-btn" type="button" id="bpct-submit">Enviar</button>
+        </div>
+
+      </div>
+
+      <!-- MENSAJE DE ÉXITO (oculto por defecto) -->
+      <div class="bpct-success" id="bpct-success">
+        <div class="bpct-success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <p>¡Mensaje enviado con éxito!<br>Te contactaremos pronto.</p>
+      </div>
+
+    </div>
+
+    <!-- ── COLUMNA DERECHA: FOTO + BARRA DE DATOS ── -->
+    <div class="bpct-right">
+
+      <img
+        src="https://buenazoperu.com/img/FERIA-ASIATICA-PERUANA-2026-031-scaled-1.jpg"
+        alt="Equipo Buenazo Perú"
+        class="bpct-photo"
+      >
+
+      <div class="bpct-info-bar">
+
+        <div class="bpct-info-item">
+          <div class="bpct-info-label">Dirección</div>
+          <div class="bpct-info-val">Madrid</div>
+        </div>
+
+        <div class="bpct-divider"></div>
+
+        <div class="bpct-info-item bpct-info-center">
+          <div class="bpct-info-label">Teléfono</div>
+          <div class="bpct-info-val">+34 615 552 721</div>
+        </div>
+
+        <div class="bpct-divider"></div>
+
+        <div class="bpct-info-item bpct-info-right">
+          <div class="bpct-info-label">Email</div>
+          <div class="bpct-info-val">info@gesfereventos.com</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
+
+
+<!-- ============================================================
+     ESTILOS — todos con prefijo .bpct- para evitar conflictos
+     ============================================================ -->
+<style>
+/* Reset interno — solo aplica dentro de .bpct-wrap */
+.bpct-wrap,
+.bpct-wrap *,
+.bpct-wrap *::before,
+.bpct-wrap *::after {
+  box-sizing: border-box;
+}
+
+/* CONTENEDOR PRINCIPAL */
+/* GRID 2 COLUMNAS */
+.bpct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: 100%;
+  min-height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* ── COLUMNA IZQUIERDA ── */
+.bpct-wrap {
+  width: min(100%, 1180px);
+  margin: 40px auto 40px;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+}
+.bpct-left {
+  background: #1a5c38;
+  padding: 52px 52px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+/* Logo + título */
+.bpct-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bpct-cross {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.bpct-title {
+  font-size: clamp(22px, 2.8vw, 36px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #fff;
+  line-height: 1.1;
+}
+.bpct-title span {
+  color: #e8437a;
+}
+
+/* Subtítulo */
+.bpct-subtitle {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.8;
+}
+
+/* FORMULARIO */
+.bpct-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bpct-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.bpct-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid transparent;
+  border-radius: 50px;
+  padding: 13px 22px;
+  font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: #222;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.bpct-input:focus {
+  border-color: #e8437a;
+  box-shadow: 0 0 0 3px rgba(232, 67, 122, 0.18);
+}
+.bpct-input::placeholder {
+  color: #aaa;
+  font-weight: 400;
+}
+.bpct-input.bpct-error {
+  border-color: #e8437a;
+}
+.bpct-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 14px 22px;
+  font-size: 13px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: #222;
+  outline: none;
+  resize: vertical;
+  min-height: 130px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.bpct-textarea:focus {
+  border-color: #e8437a;
+  box-shadow: 0 0 0 3px rgba(232, 67, 122, 0.18);
+}
+.bpct-textarea::placeholder {
+  color: #aaa;
+  font-weight: 400;
+}
+.bpct-textarea.bpct-error {
+  border-color: #e8437a;
+}
+
+/* Fila inferior: checkbox + botón */
+.bpct-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.bpct-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+}
+.bpct-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background 0.2s, border-color 0.2s;
+}
+.bpct-checkbox:checked {
+  background: #e8437a;
+  border-color: #e8437a;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size: 12px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.bpct-checkbox.bpct-error {
+  border-color: #ffaacc;
+}
+.bpct-check-text {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.65;
+}
+.bpct-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  padding: 13px 38px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.bpct-btn:hover {
+  background: #e8437a;
+  border-color: #e8437a;
+  transform: translateY(-1px);
+}
+.bpct-btn:active {
+  transform: scale(0.98);
+}
+
+/* ÉXITO */
+.bpct-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 32px 20px;
+  flex: 1;
+}
+.bpct-success-icon {
+  width: 60px;
+  height: 60px;
+  background: #e8437a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bpct-success p {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* ── COLUMNA DERECHA ── */
+.bpct-right {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  background: #111;
+}
+.bpct-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  object-position: center top;
+}
+
+/* BARRA DE DATOS (rosa inferior) */
+.bpct-info-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #e8437a;
+  padding: 20px 28px;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr 1px 1fr;
+  align-items: center;
+}
+.bpct-info-item {
+  padding: 0 20px;
+  text-align: left;
+}
+.bpct-info-center {
+  text-align: center;
+}
+.bpct-info-right {
+  text-align: right;
+}
+.bpct-info-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.bpct-info-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  word-break: keep-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* El email es más largo — reducimos fuente solo ahí */
+.bpct-info-right .bpct-info-val {
+  font-size: 11px;
+  letter-spacing: -0.2px;
+}
+.bpct-divider {
+  width: 1px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ── RESPONSIVE MOBILE ── */
+@media (max-width: 720px) {
+
+  .bpct-grid {
+    grid-template-columns: 1fr;
+    border-radius: 14px;
+  }
+
+  .bpct-left {
+    padding: 32px 22px 28px;
+    gap: 18px;
+  }
+
+  .bpct-row {
+    grid-template-columns: 1fr;
+  }
+
+  .bpct-right {
+    min-height: 260px;
+  }
+
+  .bpct-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bpct-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .bpct-info-bar {
+    position: relative;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .bpct-divider {
+    display: none;
+  }
+
+  .bpct-info-item,
+  .bpct-info-center,
+  .bpct-info-right {
+    text-align: center;
+    padding: 0;
+  }
+
+  /* ← AGREGA ESTO */
+  .bpct-wrap {
+    padding: 0 12px;
+  }
+
+}
+</style>
+
+<script is:inline>
+function bpctSubmit() {
+
+  var ok = true;
+
+  var email = document.getElementById('bpct-email');
+  var msg   = document.getElementById('bpct-msg');
+  var terms = document.getElementById('bpct-terms');
+
+  [email, msg].forEach(function(el){
+    el.classList.remove('bpct-error');
+  });
+
+  terms.classList.remove('bpct-error');
+
+  if (!email.value || email.value.indexOf('@') === -1) {
+    email.classList.add('bpct-error');
+    ok = false;
+  }
+
+  if (!msg.value.trim()) {
+    msg.classList.add('bpct-error');
+    ok = false;
+  }
+
+  if (!terms.checked) {
+    terms.classList.add('bpct-error');
+    ok = false;
+  }
+
+  if (!ok) return;
+
+  document.getElementById('bpct-form').style.display = 'none';
+  document.getElementById('bpct-success').style.display = 'flex';
+}
+
+document
+  .getElementById('bpct-submit')
+  ?.addEventListener('click', bpctSubmit);
+</script>
+<!-- ============================================================
+     JAVASCRIPT — nombre único bpctSubmit() sin conflictos
+     ============================================================ -->
